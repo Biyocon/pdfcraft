@@ -67,6 +67,8 @@ A fixed list: `docInspect({})`, `view.first_page`, `view.last_page`, `view.next_
 
 ## Requires an extension of Iqra (Kræver udvidelse af Iqra)
 
-PdfCraft has its own commands for marking up: `comment.highlight` (Highlight text) and `comment.note` (Add a sticky note). **They have not been tested**, and the agent can't use them today.
+PdfCraft has its own commands for marking up: `comment.highlight` (Highlight text) and `comment.note` (Add a sticky note). The agent can't use them today.
+
+**Tested** in the browser build at `edc23bd` (Chromium), not in Iqra: with text selected first (`ui.set` with `select-text`), `comment.highlight` highlighted that text, and one undo removed it. With a selection outside the text it still answered `ran`, but made nothing. `comment.note` only chose the tool.
 
 Seen in the code: both choose a tool, as a click on the toolbar does, and take neither a quote nor a page (`crates/ui-egui/src/commands.rs:827`). They can't replace `foreslaa_i_pdf` as they are.
