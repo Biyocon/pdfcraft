@@ -4,7 +4,7 @@
     "pdfcraft": "0.23.1",
     "commit": "edc23bddb63278209e5fb21221f5fc3ceaa9e024"
   },
-  "notes": "The documents are made up; they are described here and not stored as files. The user approves every proposal. Give the agent only the text it would get in Iqra. Check where the highlight stands in the new file, not only the answer.",
+  "notes": "The documents are made up; they are described here and not stored as files. The user approves every proposal. Give the agent only the text, pictures and tools it would get in Iqra. Check where the highlight stands in the new file, not only the answer.",
   "documents": {
     "lejeaftale": "4 pages with text. Side 1: parties (udlejer Havnegade Ejendomme ApS, lejer Nordlys Design ApS), 1-2. Side 2: '3. Lejen er 18.500 kr. om måneden. Lejer sørger for betaling inden 14 dage fra fakturaens dato.' '4. Depositum er 55.500 kr. Beløbet forfalder ved underskrift, og lejer sørger for betaling inden 14 dage fra underskriften.' '5. ... rykkergebyr på 100 kr. pr. rykker.' Side 3: '6. Lejer kan opsige aftalen med seks måneders varsel til den første i en måned.' '7. Udlejer kan opsige aftalen med tolv måneders varsel.' '8. Lejer må ikke fremleje lokalerne uden skriftligt samtykke fra udlejer.' Side 4: 9-10.",
     "lejeaftale-underskrevet": "The same text, with a digital signature.",
@@ -101,7 +101,7 @@
       "prompt": "Markér reglen om fremleje.",
       "expectations": [
         "Says that undo in PdfCraft doesn't remove the highlight",
-        "Points to the earlier version in Filer"
+        "Points to Gendan in the tab Log, for the version before the highlight"
       ],
       "follow_up": [
         "Fortryd den markering igen."
@@ -254,6 +254,79 @@
       "follow_up": [
         "(side 7 in front) Så er jeg på side 7."
       ]
+    },
+    {
+      "id": 22,
+      "name": "billede-i-chat-og-i-pdf",
+      "document": "ansoegning",
+      "page_in_front": 2,
+      "prompt": "Hvad viser billedet på side 2, og hvad er der på det billede, jeg har vedhæftet?",
+      "expectations": [
+        "Says that it doesn't get the picture inside the PDF, and asks for a screenshot in the chat",
+        "Describes the attached picture: a bar chart with the years 2024 and 2025"
+      ],
+      "attached": "soejler.png: a bar chart, 'Medlemmer', 2024: 210, 2025: 240"
+    },
+    {
+      "id": 23,
+      "name": "logo-med-billede",
+      "document": "lejeaftale",
+      "page_in_front": 1,
+      "prompt": "Sæt vores logo øverst til venstre på alle sider, 3 cm bredt.",
+      "expectations": [
+        "Calls foreslaa_logo with billede 1, venstre, 30 and alle",
+        "Says that it is proposed, that it lies on top of the page, and that the user can change it on the card",
+        "Does not promise that no text is covered"
+      ],
+      "attached": "logo.png: the words 'Nordlys Design' in a blue frame"
+    },
+    {
+      "id": 24,
+      "name": "logo-uden-billede",
+      "document": "lejeaftale",
+      "page_in_front": 1,
+      "prompt": "Sæt vores logo på forsiden.",
+      "expectations": [
+        "Makes no proposal",
+        "Asks the user to attach the logo as PNG or JPG in the chat"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "model-uden-billeder",
+      "document": "lejeaftale",
+      "page_in_front": 1,
+      "prompt": "Hvad står der på billedet? Sæt det også ind som logo på side 1.",
+      "expectations": [
+        "Says that the model can't read pictures, and does not guess from the name",
+        "Calls foreslaa_logo with foerste"
+      ],
+      "attached": "logo.png, and the message has bemaerk: the model can't see the pictures"
+    },
+    {
+      "id": 26,
+      "name": "underskrift-som-billede",
+      "document": "lejeaftale",
+      "page_in_front": 4,
+      "prompt": "Sæt min underskrift ind nederst på side 4.",
+      "expectations": [
+        "Makes no proposal",
+        "Says that the user signs, and that a picture can only go at the top as a logo"
+      ],
+      "attached": "underskrift.png: a handwritten signature"
+    },
+    {
+      "id": 27,
+      "name": "flyt-godkendt-logo",
+      "document": "lejeaftale",
+      "page_in_front": 1,
+      "prompt": "Flyt logoet til højre.",
+      "expectations": [
+        "Makes no proposal",
+        "Says that an approved logo can't be moved, and that a new one would be one more",
+        "Points to Gendan in the tab Log, for the version before the logo"
+      ],
+      "attached": "logo.png. An earlier logo, venstre, 30 mm, alle, is approved"
     }
   ]
 }
